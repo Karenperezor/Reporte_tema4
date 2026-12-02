@@ -1,0 +1,3 @@
+SELECT temperatura_c, dispositivo, contador
+FROM 'esp32/ESP32_Mesa_01/telemetria'
+WHERE temperatura_c > 30
