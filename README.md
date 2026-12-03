@@ -1,4 +1,4 @@
-# 🛰️ Nodo de telemetría seguro: CoAP → API REST → AWS IoT Core (mTLS)
+﻿# 🛰️ Nodo de telemetría seguro: CoAP → API REST → AWS IoT Core (mTLS)
  
 > Reporte técnico y repositorio único de los tres laboratorios de **Internet de las Cosas**
 > ITIC · Instituto Tecnológico Superior del Occidente del Estado de Hidalgo (ITSOEH)
@@ -332,7 +332,7 @@ Reutiliza la capa de percepción (sensores simulados + LED/actuador) y cambia la
  
 Se trabajó con cinco placas: una LilyGO TTGO T-Display para el reto 1, tres nodos para la red del reto 2 (Mesa 1 ESP32-C6 en `10.6.0.74`, Mesa 2 Heltec WiFi LoRa 32 V3 en `10.6.0.32`, Mesa 3 ESP32 en `10.6.0.134`) y una ESP32-C6 para el reto 3. Sin DHT22 ni LDR, la temperatura y la humedad se simularon por software. El consumo desde un cliente HTTP se ve en la Fig. 4: el navegador pide `GET /api/sensores` y el ESP32 responde con el JSON de temperatura, humedad, luz, estado del LED y `uptime_s`.
  
-![Fig. 4: GET /api/sensores consumido desde el navegador](img/fase2/p9.jpeg)
+![Fig. 4: GET /api/sensores consumido desde el navegador](img/p9.jpeg)
  
 ### 8.1 Endpoints (reto 1, `reto1_alarma_umbrales.ino`)
  
@@ -380,11 +380,11 @@ curl http://<IP>/api/eventos
  
 **Evidencia.** En los nodos de la red se usó la misma lógica, pero con una alarma independiente por umbral y eventos `ACTIVADA` / `RESTAURADA`. En el Monitor Serie de la Mesa 1 y la Mesa 2 (Fig. 5a) se ve la histéresis: `temp_max` se activa con 30.2 °C y no se restaura hasta 27.5 °C, por debajo de 28 °C (30 − 2); `humedad_min` se activa con 37.7 % y se restaura con 46.3 %, por encima de 45 % (40 + 5). La Fig. 5b muestra en el código el registro de rutas y el ciclo de lectura que llama a `evaluarAlarmas()`, y la Fig. 5c la consulta desde Python de los umbrales guardados y de 8 eventos.
  
-![Fig. 5a: eventos de alarma en la Mesa 1 y la Mesa 2](img/fase2/p7.jpeg)
+![Fig. 5a: eventos de alarma en la Mesa 1 y la Mesa 2](img/p7.jpeg)
  
-![Fig. 5b: registro de rutas y ciclo de lectura en el código del nodo](img/fase2/p2.jpeg)
+![Fig. 5b: registro de rutas y ciclo de lectura en el código del nodo](img/p2.jpeg)
  
-![Fig. 5c: lectura, umbrales y eventos consultados desde Python](img/fase2/p8.jpeg)
+![Fig. 5c: lectura, umbrales y eventos consultados desde Python](img/p8.jpeg)
  
 **Qué falló / cómo se resolvió:**
 - **Sin sensores físicos.** No contábamos con DHT22 ni LDR. La temperatura y la humedad se simularon (`SIMULAR_DHT 1`) y la luz se tomó del sensor táctil del GPIO 13, calibrado al arrancar promediando 20 lecturas.
@@ -420,15 +420,15 @@ python tablero.py         # tablero (Ctrl+C para salir)
  
 **Evidencia.** Sin el encabezado, los tres nodos responden `401 Unauthorized` con `{"error":"No autorizado: falta X-API-Key o es invalida"}` (Fig. 6). En el tablero, a las 16:47:42 la Mesa 1 no responde y aparece SIN CONEXIÓN mientras las otras dos siguen en línea (Fig. 7a); a las 16:48:02 están fuera la Mesa 1 y la Mesa 2 y la Mesa 3 se sigue leyendo sin que el programa se detenga (Fig. 7b); a las 16:48:23 las tres se reincorporaron solas (Fig. 7c). Cada lectura queda en `lecturas.csv` con fecha, hora, nodo y valores (Fig. 7d).
  
-![Fig. 6: peticiones sin token rechazadas con 401](img/fase2/p3.jpeg)
+![Fig. 6: peticiones sin token rechazadas con 401](img/p3.jpeg)
  
-![Fig. 7a: tablero con la Mesa 1 sin conexión](img/fase2/p4.jpeg)
+![Fig. 7a: tablero con la Mesa 1 sin conexión](img/p4.jpeg)
  
-![Fig. 7b: tablero con dos nodos caídos; la Mesa 3 se sigue leyendo](img/fase2/p5.jpeg)
+![Fig. 7b: tablero con dos nodos caídos; la Mesa 3 se sigue leyendo](img/p5.jpeg)
  
-![Fig. 7c: los tres nodos reincorporados](img/fase2/p6.jpeg)
+![Fig. 7c: los tres nodos reincorporados](img/p6.jpeg)
  
-![Fig. 7d: lecturas.csv con las tres mesas](img/fase2/p1.jpeg)
+![Fig. 7d: lecturas.csv con las tres mesas](img/p1.jpeg)
  
 **Qué falló / cómo se resolvió:**
 - **Las IP cambiaron entre sesiones.** La primera lista de `cliente_api.py` tenía `10.6.0.23`, `10.6.0.3` y `192.168.1.47`; la Mesa 3 incluso estaba en otra red. El router asigna las IP por DHCP, así que se tomaron de nuevo del Monitor Serie, se conectaron las tres placas a la misma red y se actualizó `NODOS`.
@@ -460,15 +460,15 @@ Cada mensaje es un JSON como: `{"dispositivo":"esp32-mesa-03","id":4,"ts":179513
  
 **Evidencia.** En la Fig. 8a cada lectura se guarda en el búfer y se publica (`pendientes: 0`), y llega al cliente web de HiveMQ. En la Fig. 8b se corta el Wi-Fi: el nodo guarda la lectura `id=6` en el búfer y, al reconectar con el broker, la publica en orden después de la 5. Las Fig. 8c y 8d muestran las lecturas 33 a 47, consecutivas y sin huecos, en HiveMQ y en el suscriptor de Python, que las guarda en el CSV de la Fig. 8e.
  
-![Fig. 8a: publicaciones en el búfer y en HiveMQ](img/fase2/13.jpeg)
+![Fig. 8a: publicaciones en el búfer y en HiveMQ](img/13.jpeg)
  
-![Fig. 8b: lectura guardada sin Wi-Fi y publicada al reconectar](img/fase2/p12.jpeg)
+![Fig. 8b: lectura guardada sin Wi-Fi y publicada al reconectar](img/p12.jpeg)
  
-![Fig. 8c: lecturas 44 a 47 en HiveMQ](img/fase2/10.jpeg)
+![Fig. 8c: lecturas 44 a 47 en HiveMQ](img/10.jpeg)
  
-![Fig. 8d: suscriptor de Python recibiendo las lecturas 33 a 47](img/fase2/p11.jpeg)
+![Fig. 8d: suscriptor de Python recibiendo las lecturas 33 a 47](img/p11.jpeg)
  
-![Fig. 8e: CSV generado por el suscriptor](img/fase2/p13.jpeg)
+![Fig. 8e: CSV generado por el suscriptor](img/p13.jpeg)
  
 **Qué falló / cómo se resolvió:**
 - **Mensajes que no se publicaban.** PubSubClient reserva 256 bytes por mensaje y el JSON con el encabezado MQTT quedaba al límite; se amplió con `mqtt.setBufferSize(512)`.
@@ -480,7 +480,7 @@ Cada mensaje es un JSON como: `{"dispositivo":"esp32-mesa-03","id":4,"ts":179513
  
 | # | Captura | Archivo | Referenciada en |
 |---|---|---|---|
-| Fig. 4 | `GET /api/sensores` en el navegador | `img/fase2/p9.jpeg` | §8 |
+| Fig. 4 | `GET /api/sensores` en el navegador | `img/p9.jpeg` | §8 |
 | Fig. 5a–5c | Eventos de alarma, código del nodo, umbrales y eventos desde Python | `p7.jpeg`, `p2.jpeg`, `p8.jpeg` | §8.4 |
 | Fig. 6 | Respuesta `401` sin token | `p3.jpeg` | §8.5 |
 | Fig. 7a–7d | Tablero con nodos caídos y reincorporados, `lecturas.csv` | `p4.jpeg`, `p5.jpeg`, `p6.jpeg`, `p1.jpeg` | §8.5 |
@@ -609,7 +609,7 @@ Qué falló / cómo se resolvió: `[COMPLETAR]`
 | # | Captura | Referenciada desde |
 |---|---|---|
 | Fig. 14 | Respuestas del cliente CoAP | Análisis |
-| Fig. 15 | Consumo de la API REST (ver Fig. 4, `img/fase2/p9.jpeg`) | Análisis |
+| Fig. 15 | Consumo de la API REST (ver Fig. 4, `img/p9.jpeg`) | Análisis |
 | Fig. 16 | Mensajes en la consola de AWS IoT Core | Análisis |
  
 ---
