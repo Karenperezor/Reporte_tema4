@@ -15,8 +15,8 @@
 const int   NODO_ID     = 3;          // 1, 2 o 3
 const char* NODO_NOMBRE = "Mesa 3";   // "Mesa 2", "Mesa 3"
 
-const char* WIFI_SSID = "Docentes-ITSOEH";   // cambia por tu red si usas placa real
-const char* WIFI_PASS = "b0;(ka6,$1u-";
+const char* WIFI_SSID = "---";   // cambia por tu red si usas placa real
+const char* WIFI_PASS = "---";
 
 const char* API_KEY = "mi-clave-secreta-2026";   // misma clave en cliente_api.py
 

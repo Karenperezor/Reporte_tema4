@@ -13,8 +13,8 @@
 
 // --- Credenciales de la red ---------------------------------
 // Sustituye por los de tu red de 2.4 GHz.
-const char* ssid     = "TP-Link_1148";
-const char* password = "17613460";
+const char* ssid     = "--";
+const char* password = "--";
 
 
 // --- Pin del LED --------------------------------------------

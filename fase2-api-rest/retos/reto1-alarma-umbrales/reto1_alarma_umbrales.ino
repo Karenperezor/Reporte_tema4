@@ -28,8 +28,8 @@
 #include <Preferences.h>
 
 // ==================== CONFIGURA AQUÍ ====================
-const char* WIFI_SSID   = "KXC";
-const char* WIFI_PASS   = "123456789";
+const char* WIFI_SSID   = "--";
+const char* WIFI_PASS   = "---";
 const char* NOMBRE_NODO = "esp32-mesa-03";
 
 #define SIMULAR_DHT 1   // 1 = valores simulados, 0 = responde 503
